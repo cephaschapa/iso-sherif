@@ -35,12 +35,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourusername/iso-sheriff.git"
+    "url": "https://github.com/cephaschapa/iso-sherif.git"
   },
   "bugs": {
-    "url": "https://github.com/yourusername/iso-sheriff/issues"
+    "url": "https://github.com/cephaschapa/iso-sheriff/issues"
   },
-  "homepage": "https://github.com/yourusername/iso-sheriff#readme",
+  "homepage": "https://github.com/cephaschapa/iso-sheriff#readme",
   "engines": {
     "node": ">=18.0.0"
   },

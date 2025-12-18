@@ -248,6 +248,10 @@ Contributions welcome! Please:
 3. Add tests for new functionality
 4. Submit a pull request
 
+## Security
+
+For security vulnerabilities, please see [SECURITY.md](SECURITY.md) for reporting instructions.
+
 ## License
 
 MIT
