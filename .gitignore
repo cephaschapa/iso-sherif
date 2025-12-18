@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.iso-sheriff/
+.iso-sheriff-scans/*
+*.log
+.DS_Store
+coverage/
+*.tsbuildinfo
+

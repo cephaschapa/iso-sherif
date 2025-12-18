@@ -1,0 +1,7 @@
+# Example output files would be placed here
+# After running: iso-sheriff scan <path> --html --json --roadmap
+# You would see:
+# - report.json
+# - report.html  
+# - roadmap.md
+

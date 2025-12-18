@@ -1,0 +1,35 @@
+# Source files
+src/
+*.ts
+!*.d.ts
+
+# Development files
+.vscode/
+.idea/
+*.log
+*.tsbuildinfo
+
+# Test files
+*.test.ts
+*.test.js
+vitest.config.ts
+coverage/
+
+# Development dependencies
+node_modules/
+
+# Scan results
+.iso-sheriff/
+.iso-sheriff-scans/
+examples/
+
+# Git
+.git/
+.gitignore
+
+# Documentation (keep README.md)
+QUICKSTART.md
+
+# Build artifacts (keep dist/)
+*.map
+

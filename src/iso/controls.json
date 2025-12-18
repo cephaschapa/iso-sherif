@@ -1,0 +1,490 @@
+[
+  {
+    "controlId": "A.8.28",
+    "name": "Secure Coding Standard",
+    "description": "Establish and maintain secure coding standards and practices",
+    "signals": [
+      {
+        "type": "file_exists",
+        "value": "SECURITY.md",
+        "description": "Security policy documentation exists"
+      },
+      {
+        "type": "file_exists",
+        "value": "CONTRIBUTING.md",
+        "description": "Contributing guidelines exist"
+      },
+      {
+        "type": "file_exists",
+        "value": ".github/workflows",
+        "description": "CI/CD workflows directory exists"
+      },
+      {
+        "type": "pattern_match",
+        "value": "semgrep|snyk|sonarqube|codeql",
+        "description": "SAST tool configured in CI"
+      }
+    ],
+    "evidence": [
+      "Documented secure coding standards",
+      "Code review process documentation",
+      "SAST tool scan results",
+      "Training records for developers"
+    ],
+    "severity": "HIGH",
+    "remediation": {
+      "tasks": [
+        "Create SECURITY.md with coding standards",
+        "Add SAST tool to CI pipeline",
+        "Document code review process"
+      ],
+      "templates": ["policies/secure-coding-standard.md"]
+    }
+  },
+  {
+    "controlId": "A.8.29",
+    "name": "Dependency Vulnerability Management",
+    "description": "Manage security vulnerabilities in dependencies",
+    "signals": [
+      {
+        "type": "file_exists",
+        "value": "package-lock.json",
+        "description": "npm lockfile exists"
+      },
+      {
+        "type": "file_exists",
+        "value": "yarn.lock",
+        "description": "yarn lockfile exists",
+        "optional": true
+      },
+      {
+        "type": "file_exists",
+        "value": "pnpm-lock.yaml",
+        "description": "pnpm lockfile exists",
+        "optional": true
+      },
+      {
+        "type": "pattern_match",
+        "value": "npm audit|yarn audit|osv-scanner|dependabot|renovate",
+        "description": "Dependency scanning tool configured"
+      }
+    ],
+    "evidence": [
+      "Dependency inventory",
+      "Vulnerability scan reports",
+      "Remediation procedures",
+      "Update policy documentation"
+    ],
+    "severity": "HIGH",
+    "remediation": {
+      "tasks": [
+        "Ensure lockfiles are committed",
+        "Configure automated dependency scanning",
+        "Set up Dependabot or Renovate",
+        "Document update procedures"
+      ],
+      "templates": []
+    }
+  },
+  {
+    "controlId": "A.9.4.2",
+    "name": "Secrets Management",
+    "description": "Protect secrets and sensitive information",
+    "signals": [
+      {
+        "type": "file_exists",
+        "value": ".env.example",
+        "description": "Environment variable template exists"
+      },
+      {
+        "type": "file_exists",
+        "value": ".gitignore",
+        "description": "Git ignore file exists"
+      },
+      {
+        "type": "pattern_match",
+        "value": "\\.env",
+        "description": ".env files are gitignored",
+        "optional": true
+      },
+      {
+        "type": "tool_output",
+        "value": "gitleaks",
+        "description": "gitleaks scan shows no secrets",
+        "optional": true
+      }
+    ],
+    "evidence": [
+      "Secrets management policy",
+      "No secrets in version control (audit results)",
+      "Secrets rotation procedures",
+      "Access control for secrets"
+    ],
+    "severity": "HIGH",
+    "remediation": {
+      "tasks": [
+        "Run gitleaks scan",
+        "Ensure .env files are gitignored",
+        "Use secrets management service",
+        "Document secrets handling procedures"
+      ],
+      "templates": []
+    }
+  },
+  {
+    "controlId": "A.9.2.1",
+    "name": "Access Control / RBAC",
+    "description": "Implement proper access control and role-based access",
+    "signals": [
+      {
+        "type": "pattern_match",
+        "value": "jsonwebtoken|next-auth|passport|auth0",
+        "description": "Authentication library present"
+      },
+      {
+        "type": "pattern_match",
+        "value": "middleware|rbac|role|permission",
+        "description": "Access control middleware or RBAC implementation"
+      },
+      {
+        "type": "file_exists",
+        "value": "CODEOWNERS",
+        "description": "Code ownership defined",
+        "optional": true
+      }
+    ],
+    "evidence": [
+      "Access control policy",
+      "Role definitions and permissions matrix",
+      "Access review records",
+      "Authentication/authorization architecture"
+    ],
+    "severity": "HIGH",
+    "remediation": {
+      "tasks": [
+        "Document access control model",
+        "Implement RBAC if missing",
+        "Create CODEOWNERS file",
+        "Define role permissions matrix"
+      ],
+      "templates": []
+    }
+  },
+  {
+    "controlId": "A.12.4.1",
+    "name": "Logging & Monitoring",
+    "description": "Implement logging and monitoring capabilities",
+    "signals": [
+      {
+        "type": "pattern_match",
+        "value": "pino|winston|bunyan|log4js",
+        "description": "Structured logging library present"
+      },
+      {
+        "type": "pattern_match",
+        "value": "audit.*log|auditLog|audit trail",
+        "description": "Audit logging mentioned or implemented"
+      },
+      {
+        "type": "file_exists",
+        "value": "docs/security",
+        "description": "Security documentation directory exists",
+        "optional": true
+      }
+    ],
+    "evidence": [
+      "Logging policy",
+      "Audit log configuration",
+      "Log retention policy",
+      "Monitoring and alerting setup"
+    ],
+    "severity": "MEDIUM",
+    "remediation": {
+      "tasks": [
+        "Implement structured logging",
+        "Configure audit logging",
+        "Document log retention policy",
+        "Set up monitoring and alerting"
+      ],
+      "templates": []
+    }
+  },
+  {
+    "controlId": "A.12.1.2",
+    "name": "Change Management",
+    "description": "Manage changes to systems and applications",
+    "signals": [
+      {
+        "type": "file_exists",
+        "value": ".github/pull_request_template.md",
+        "description": "PR template exists"
+      },
+      {
+        "type": "file_exists",
+        "value": "CODEOWNERS",
+        "description": "Code ownership defined"
+      },
+      {
+        "type": "file_exists",
+        "value": "CONTRIBUTING.md",
+        "description": "Contributing guidelines exist"
+      },
+      {
+        "type": "pattern_match",
+        "value": "branch.*protection|required.*review",
+        "description": "Branch protection rules mentioned"
+      }
+    ],
+    "evidence": [
+      "Change management policy",
+      "PR review process documentation",
+      "Code review records",
+      "Deployment procedures"
+    ],
+    "severity": "MEDIUM",
+    "remediation": {
+      "tasks": [
+        "Create PR template",
+        "Set up branch protection rules",
+        "Document change management process",
+        "Define approval workflows"
+      ],
+      "templates": []
+    }
+  },
+  {
+    "controlId": "A.16.1.1",
+    "name": "Incident Response Readiness",
+    "description": "Prepare for security incidents",
+    "signals": [
+      {
+        "type": "file_exists",
+        "value": "docs/security/incident-response.md",
+        "description": "Incident response runbook exists"
+      },
+      {
+        "type": "file_exists",
+        "value": "runbooks/incident-response.md",
+        "description": "Incident response runbook exists (alternative location)"
+      },
+      {
+        "type": "file_exists",
+        "value": "SECURITY.md",
+        "description": "Security policy exists"
+      }
+    ],
+    "evidence": [
+      "Incident response plan",
+      "Incident response team contacts",
+      "Incident response procedures",
+      "Post-incident review templates"
+    ],
+    "severity": "HIGH",
+    "remediation": {
+      "tasks": [
+        "Create incident response runbook",
+        "Define incident response team",
+        "Document escalation procedures",
+        "Create incident tracking template"
+      ],
+      "templates": ["runbooks/incident-response.md"]
+    }
+  },
+  {
+    "controlId": "A.12.3.1",
+    "name": "Backups & Disaster Recovery",
+    "description": "Implement backup and disaster recovery procedures",
+    "signals": [
+      {
+        "type": "file_exists",
+        "value": "docs/backup-plan.md",
+        "description": "Backup plan documentation exists"
+      },
+      {
+        "type": "file_exists",
+        "value": "docs/disaster-recovery.md",
+        "description": "Disaster recovery plan exists"
+      },
+      {
+        "type": "pattern_match",
+        "value": "backup|restore|disaster.*recovery",
+        "description": "Backup/DR mentioned in documentation"
+      }
+    ],
+    "evidence": [
+      "Backup policy",
+      "Backup procedures",
+      "Disaster recovery plan",
+      "Backup testing records"
+    ],
+    "severity": "MEDIUM",
+    "remediation": {
+      "tasks": [
+        "Create backup plan document",
+        "Document disaster recovery procedures",
+        "Define backup retention policy",
+        "Schedule backup testing"
+      ],
+      "templates": ["policies/backup-plan.md"]
+    }
+  },
+  {
+    "controlId": "A.8.1.1",
+    "name": "Asset Inventory",
+    "description": "Maintain inventory of information assets",
+    "signals": [
+      {
+        "type": "file_exists",
+        "value": "docs/asset-inventory.md",
+        "description": "Asset inventory document exists"
+      },
+      {
+        "type": "file_exists",
+        "value": "records/asset-inventory.csv",
+        "description": "Asset inventory record exists"
+      },
+      {
+        "type": "file_exists",
+        "value": "package.json",
+        "description": "Package manifest exists (basic asset info)"
+      }
+    ],
+    "evidence": [
+      "Asset inventory register",
+      "Asset classification records",
+      "Asset ownership assignments",
+      "Asset review schedule"
+    ],
+    "severity": "LOW",
+    "remediation": {
+      "tasks": [
+        "Create asset inventory template",
+        "Document all information assets",
+        "Classify assets by sensitivity",
+        "Assign asset owners"
+      ],
+      "templates": ["records/asset-inventory.csv"]
+    }
+  },
+  {
+    "controlId": "A.8.30",
+    "name": "SBOM Generation",
+    "description": "Generate and maintain Software Bill of Materials",
+    "signals": [
+      {
+        "type": "file_exists",
+        "value": "sbom.json",
+        "description": "SBOM file exists"
+      },
+      {
+        "type": "file_exists",
+        "value": "sbom.xml",
+        "description": "SBOM file exists (alternative format)"
+      },
+      {
+        "type": "pattern_match",
+        "value": "cyclonedx|spdx|syft",
+        "description": "SBOM generation tool mentioned or configured"
+      }
+    ],
+    "evidence": [
+      "SBOM generation procedures",
+      "SBOM files for all releases",
+      "SBOM review process",
+      "SBOM distribution policy"
+    ],
+    "severity": "MEDIUM",
+    "remediation": {
+      "tasks": [
+        "Set up SBOM generation (CycloneDX or SPDX)",
+        "Integrate SBOM generation into CI/CD",
+        "Document SBOM review process",
+        "Store SBOMs with releases"
+      ],
+      "templates": []
+    }
+  },
+  {
+    "controlId": "A.14.1.2",
+    "name": "Secure Configuration",
+    "description": "Implement secure configuration management",
+    "signals": [
+      {
+        "type": "pattern_match",
+        "value": "headers\\(\\)|securityHeaders|Content-Security-Policy|CSP",
+        "description": "Security headers configured (Next.js)"
+      },
+      {
+        "type": "pattern_match",
+        "value": "helmet|rate.*limit|cors",
+        "description": "Security middleware present (Express)"
+      },
+      {
+        "type": "file_exists",
+        "value": "Dockerfile",
+        "description": "Docker configuration exists"
+      }
+    ],
+    "evidence": [
+      "Secure configuration baseline",
+      "Configuration review records",
+      "Hardening procedures",
+      "Configuration change management"
+    ],
+    "severity": "MEDIUM",
+    "remediation": {
+      "tasks": [
+        "Configure security headers",
+        "Implement CSP",
+        "Review and harden configurations",
+        "Document secure configuration baseline"
+      ],
+      "templates": []
+    }
+  },
+  {
+    "controlId": "A.9.4.3",
+    "name": "Secure CI/CD",
+    "description": "Secure continuous integration and deployment pipelines",
+    "signals": [
+      {
+        "type": "file_exists",
+        "value": ".github/workflows",
+        "description": "CI/CD workflows exist"
+      },
+      {
+        "type": "file_exists",
+        "value": ".gitlab-ci.yml",
+        "description": "GitLab CI configuration exists",
+        "optional": true
+      },
+      {
+        "type": "pattern_match",
+        "value": "secrets|GITHUB_TOKEN|CI.*secret",
+        "description": "Secrets management in CI"
+      },
+      {
+        "type": "pattern_match",
+        "value": "test|lint|security.*scan",
+        "description": "Security checks in CI pipeline"
+      }
+    ],
+    "evidence": [
+      "CI/CD security policy",
+      "Pipeline security review",
+      "Secrets management in CI",
+      "Branch protection configuration (human evidence)"
+    ],
+    "severity": "HIGH",
+    "remediation": {
+      "tasks": [
+        "Review CI/CD pipeline security",
+        "Implement branch protection rules",
+        "Secure CI secrets management",
+        "Add security gates to pipeline"
+      ],
+      "templates": []
+    }
+  }
+]
+

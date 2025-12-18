@@ -1,0 +1,59 @@
+{
+  "name": "iso-sheriff",
+  "version": "0.1.1",
+  "description": "ISO 27001 readiness analyzer for codebases",
+  "type": "module",
+  "main": "dist/cli.js",
+  "bin": {
+    "iso-sheriff": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc && npm run copy-assets",
+    "copy-assets": "node -e \"const fs=require('fs');const path=require('path');const src=path.join('src','iso','controls.json');const dest=path.join('dist','iso','controls.json');if(!fs.existsSync(path.dirname(dest)))fs.mkdirSync(path.dirname(dest),{recursive:true});if(fs.existsSync(src))fs.copyFileSync(src,dest);\"",
+    "dev": "tsx src/cli.ts",
+    "test": "vitest",
+    "test:coverage": "vitest --coverage",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "iso27001",
+    "iso-27001",
+    "security",
+    "compliance",
+    "audit",
+    "cybersecurity",
+    "security-audit",
+    "compliance-checker",
+    "iso-compliance"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/iso-sheriff.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/iso-sheriff/issues"
+  },
+  "homepage": "https://github.com/yourusername/iso-sheriff#readme",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "commander": "^11.1.0",
+    "iso-sheriff": "^0.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@vitest/coverage-v8": "^1.1.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3",
+    "vitest": "^1.1.0"
+  }
+}
